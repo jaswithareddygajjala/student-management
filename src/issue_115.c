@@ -4,9 +4,37 @@
 // ========================================
 // Issue #115: Implement get_top_n_students
 // ========================================
-// TODO: Get top N students by grade
-//
+
 int get_top_n_students(int n, Student *results) {
-    // TODO: Implement this function
-    return 0;
+
+    if (n <= 0 || total_students == 0)
+        return 0;
+
+    if (n > total_students)
+        n = total_students;
+
+    // Copy all students
+    Student temp[MAX_STUDENTS];
+
+    for (int i = 0; i < total_students; i++) {
+        temp[i] = students[i];
+    }
+
+    // Sort in descending order of grade
+    for (int i = 0; i < total_students - 1; i++) {
+        for (int j = i + 1; j < total_students; j++) {
+            if (temp[j].grade > temp[i].grade) {
+                Student t = temp[i];
+                temp[i] = temp[j];
+                temp[j] = t;
+            }
+        }
+    }
+
+    // Copy top n students
+    for (int i = 0; i < n; i++) {
+        results[i] = temp[i];
+    }
+
+    return n;
 }
